@@ -84,8 +84,8 @@ jobs:
         shell: stoop sh {0}
         run: node scripts/check-ci-covers-drift-tests.mjs
 
+      # Run plain to compare the per-file timeout against traced CI.
       - name: Run MCP test suite (packages/haiku npm test)
-        shell: stoop sh {0}
         run: npm test --workspace packages/haiku
 
       # Boot smoke test: build the production MCP bundle and confirm it

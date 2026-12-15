@@ -27,7 +27,7 @@ jobs:
         working-directory: deploy/auth-proxy
         run: npm ci
 
-      - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+      - uses: jwaldrip/stoop@fa95fd8daf56ee4ce8a46ba8b9eb71eb43e8dfa3 # v0.17.1
         with:
           scope: auth-proxy
 

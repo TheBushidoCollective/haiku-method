@@ -28,6 +28,8 @@ jobs:
         run: npm ci
 
       - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+        with:
+          scope: ci
 
       - name: Run Biome check
         shell: stoop sh {0}
@@ -64,6 +66,8 @@ jobs:
       # exist before tests run. `npm ci` doesn't build workspace
       # packages automatically — do it explicitly here.
       - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+        with:
+          scope: ci
 
       - name: Build haiku-api
         shell: stoop sh {0}

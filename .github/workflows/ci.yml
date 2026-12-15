@@ -84,7 +84,7 @@ jobs:
         shell: stoop sh {0}
         run: node scripts/check-ci-covers-drift-tests.mjs
 
-      # Run plain to compare the per-file timeout against traced CI.
+      # Tracing exceeds the existing per-file timeout: https://github.com/jwaldrip/stoop/issues/441
       - name: Run MCP test suite (packages/haiku npm test)
         run: npm test --workspace packages/haiku
 

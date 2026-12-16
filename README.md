@@ -1,6 +1,6 @@
 # H·AI·K·U
 
-[![Net CI time saved in this repository over the last 30 days](https://metrics.stoop.build/b/rqud6jillis7xae64l5mt6bfp3.svg)](https://stoop.build/docs/privacy.html#totals)
+[![Net CI time saved in this repository over the last 30 days](https://metrics.stoop.build/b/rqud6jillis7xae64l5mt6bfp3.svg)](https://metrics.stoop.build/r/rqud6jillis7xae64l5mt6bfp3)
 
 **Human + AI Knowledge Unification** — A lifecycle orchestration system for any structured work.
 

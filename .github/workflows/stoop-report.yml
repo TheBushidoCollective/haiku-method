@@ -6,7 +6,7 @@ name: stoop report
 # What is sent: https://stoop.build/docs/privacy.html#reporter
 on:
   workflow_run:
-    workflows: ["CI"]
+    workflows: ["CI", "Deploy Auth Proxy"]
     types: [completed]
 
 permissions: {}

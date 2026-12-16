@@ -15,16 +15,26 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     name: Deploy via Terraform
+    # Recording is unattested: no id-token while cloud trust is unknown.
+    # https://github.com/jwaldrip/stoop/issues/426; repository issues are disabled.
     steps:
       - uses: actions/checkout@v4
 
       - uses: hashicorp/setup-terraform@v3
 
+      # Dependency installation populates the workspace for the build.
+      - name: Install function dependencies
+        working-directory: deploy/auth-proxy
+        run: npm ci
+
+      - uses: jwaldrip/stoop@fa95fd8daf56ee4ce8a46ba8b9eb71eb43e8dfa3 # v0.17.1
+        with:
+          scope: auth-proxy
+
       - name: Build function source
         working-directory: deploy/auth-proxy
-        run: |
-          npm ci
-          npm run build
+        shell: stoop sh {0}
+        run: npm run build
 
       - name: Authenticate to GCP
         uses: google-github-actions/auth@v2

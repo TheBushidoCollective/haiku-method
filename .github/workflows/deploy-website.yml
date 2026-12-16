@@ -53,6 +53,7 @@ jobs:
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
+      # The build can upload Sentry source maps, an external side effect.
       - name: Build website
         run: bun run build
         working-directory: website

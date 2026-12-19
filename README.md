@@ -1,6 +1,6 @@
 # H·AI·K·U
 
-[![Net CI time saved in this repository over the last 30 days](https://metrics.stoop.build/b/rqud6jillis7xae64l5mt6bfp3.svg)](https://metrics.stoop.build/r/rqud6jillis7xae64l5mt6bfp3)
+[![Net CI time saved in this repository over the last 30 days](https://metrics.stoop.build/b/rqud6jillis7xae64l5mt6bfp3.svg)](https://reports.stoop.build/TheBushidoCollective/haiku-method)
 
 **Human + AI Knowledge Unification** — A lifecycle orchestration system for any structured work.
 

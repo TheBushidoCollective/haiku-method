@@ -12,6 +12,7 @@ env:
 jobs:
   lint:
     name: Biome Lint
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     # Recording is unattested: no id-token while cloud trust is unknown.
     # https://github.com/jwaldrip/stoop/issues/426; repository issues are disabled.
@@ -46,6 +47,7 @@ jobs:
 
   test:
     name: MCP Tests
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     # Recording is unattested: no id-token while cloud trust is unknown.
     # https://github.com/jwaldrip/stoop/issues/426; repository issues are disabled.
@@ -96,6 +98,71 @@ jobs:
       # boot. The script also greps the bundle for any remaining
       # `loadTemplate(import.meta.url ...)` runtime calls (zero is
       # mandatory — every call must be inlined at build time).
+      - name: MCP boot smoke test
+        shell: stoop sh {0}
+        run: node scripts/check-mcp-boots.mjs
+        working-directory: packages/haiku
+
+  lint-main:
+    name: Biome Lint main
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
+      - uses: jwaldrip/stoop@v0
+        with:
+          scope: ci
+          shared-passes: ${{ github.event.sender.type == 'User' && github.triggering_actor == github.event.sender.login && 'managed' || '' }}
+        env:
+          STOOP_SECRET_KEY: ${{ github.event.sender.type == 'User' && github.triggering_actor == github.event.sender.login && secrets.STOOP_SECRET_KEY || '' }}
+      - name: Run Biome check
+        shell: stoop sh {0}
+        run: npx biome check packages/haiku/src
+      - name: Check for god files
+        shell: stoop sh {0}
+        run: node scripts/check-no-god-files.mjs
+
+  test-main:
+    name: MCP Tests main
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
+      - uses: jwaldrip/stoop@v0
+        with:
+          scope: ci
+          shared-passes: ${{ github.event.sender.type == 'User' && github.triggering_actor == github.event.sender.login && 'managed' || '' }}
+        env:
+          STOOP_SECRET_KEY: ${{ github.event.sender.type == 'User' && github.triggering_actor == github.event.sender.login && secrets.STOOP_SECRET_KEY || '' }}
+      - name: Build haiku-api
+        shell: stoop sh {0}
+        run: npm run -w haiku-api build
+      - name: Verify drift-test coverage
+        shell: stoop sh {0}
+        run: node scripts/check-ci-covers-drift-tests.mjs
+      # Tracing exceeds the existing per-file timeout: https://github.com/jwaldrip/stoop/issues/441
+      - name: Run MCP test suite (packages/haiku npm test)
+        run: npm test --workspace packages/haiku
       - name: MCP boot smoke test
         shell: stoop sh {0}
         run: node scripts/check-mcp-boots.mjs
